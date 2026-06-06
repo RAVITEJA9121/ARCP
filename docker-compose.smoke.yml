@@ -1,0 +1,20 @@
+services:
+  api:
+    environment:
+      CHAT_PROVIDER: openai_compatible
+      CHAT_BASE_URL: http://mock-ai:9000
+      CHAT_MODEL: gemma-smoke
+      EMBEDDING_PROVIDER: openai_compatible
+      EMBEDDING_BASE_URL: http://mock-ai:9000
+      EMBEDDING_MODEL: deterministic-smoke-embedding
+    depends_on:
+      mock-ai:
+        condition: service_started
+
+  mock-ai:
+    build: .
+    command: python scripts/mock_ai_server.py
+    environment:
+      PORT: 9000
+    ports:
+      - "9000:9000"

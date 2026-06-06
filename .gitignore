@@ -1,0 +1,26 @@
+# Python
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Docker / DB volumes
+postgres-data/
+
+# Node.js (ui/)
+ui/node_modules/
+ui/dist/
+ui/.env
+ui/.env.local
+ui/.env.*.local
+
+# macOS
+.DS_Store
